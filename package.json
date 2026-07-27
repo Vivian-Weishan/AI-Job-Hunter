@@ -1,0 +1,29 @@
+{
+  "name": "ai-job-hunter",
+  "version": "1.0.0",
+  "description": "AI-powered job search assistant for Business Analyst and Project Coordinator opportunities in Australia",
+  "keywords": [
+    "AI",
+    "jobs",
+    "playwright",
+    "automation"
+  ],
+  "homepage": "https://github.com/Vivian-Weishan/AI-Job-Hunter#readme",
+  "bugs": {
+    "url": "https://github.com/Vivian-Weishan/AI-Job-Hunter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vivian-Weishan/AI-Job-Hunter.git"
+  },
+  "license": "ISC",
+  "author": "Vivian Weishan",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "playwright": "^1.62.0"
+  }
+}
