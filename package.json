@@ -21,7 +21,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "search": "node scripts/searchJobs.js"
   },
   "dependencies": {
     "playwright": "^1.62.0"
