@@ -24,6 +24,7 @@
     "search": "node scripts/searchJobs.js"
   },
   "dependencies": {
+    "nodemailer": "^9.0.3",
     "playwright": "^1.62.0"
   }
 }

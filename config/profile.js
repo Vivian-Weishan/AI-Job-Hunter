@@ -3,10 +3,12 @@ module.exports = {
     keywords: [
 
         "Business Analyst",
-
-        "Project Coordinator",
-
+        "Coordinator",
+        "Project Officer",
+        "Project Administrator",
+        "Administrator",
         "Library Assistant"
+
 
     ],
 
@@ -20,16 +22,11 @@ module.exports = {
 
     employmentTypes: [
 
-        "Part-time",
+        "Full time",
+        "Part time",
         "Casual",
+        "Contract",
         "Fixed Term"
     ],
 
-    industries: [
-
-        "Government",
-        "Education",
-        "University",
-        "Council"
-    ]
 };
