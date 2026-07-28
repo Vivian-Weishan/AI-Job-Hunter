@@ -1,75 +1,126 @@
-const { chromium } = require("playwright");
+async function getText(card, selector) {
 
-async function searchSeek(keyword) {
+    const locator = card.locator(selector);
+
+    if (await locator.count() === 0) {
+        return null;
+    }
+
+    return (await locator.first().innerText()).trim();
+
+}
+
+async function searchSeek(page, keyword) {
 
     const searchUrl =
         `https://www.seek.com.au/${keyword
             .toLowerCase()
             .replace(/\s+/g, "-")}-jobs`;
 
-    console.log("\n======================================");
-    console.log(`Searching SEEK: ${keyword}`);
-    console.log("======================================");
-
-    const browser = await chromium.launch({
-        headless: false,
-        channel: "chrome"
-    });
-
-    const page = await browser.newPage();
+    console.log(`\nSearching SEEK: ${keyword}`);
 
     await page.goto(searchUrl);
 
-    // 等职位标题出现
     await page
-        .locator('[data-automation="jobTitle"]')
+        .locator('[data-testid="job-card"]')
         .first()
         .waitFor();
 
-    // 获取所有职位标题
-    const jobs = await page
-        .locator('[data-automation="jobTitle"]')
+    const cards = await page
+        .locator('[data-testid="job-card"]')
         .all();
 
-    const jobsData = [];
+    const jobs = [];
 
-    for (const job of jobs) {
+    for (const card of cards) {
 
-        const title = await job.innerText();
+        const title = await getText(card, '[data-automation="jobTitle"]');
 
-        jobsData.push({
+        const company = await getText(card, '[data-automation="jobCompany"]');
 
-        source: "SEEK",
+        const location = await getText(card, '[data-automation="jobLocation"]');
 
-        keyword,
+        const salary = await getText(card, '[data-automation="jobSalary"]');
 
-        title,
+        const postedDate = await getText(card, '[data-automation="jobListingDate"]');
 
-        company: null,
+        const description = await getText(card, '[data-automation="jobShortDescription"]');
 
-        location: null,
+        const classification = await getText(card, '[data-automation="jobClassification"]');
 
-        salary: null,
+        const subClassification = await getText(card, '[data-automation="jobSubClassification"]');
 
-        employmentType: null,
+        let employmentType = null;
 
-        postedDate: null,
+        const paragraphs = await card.locator("p").allInnerTexts();
 
-        link: null,
+        const employment = paragraphs.find(text =>
+            text.includes("Full time") ||
+            text.includes("Part time") ||
+            text.includes("Casual") ||
+            text.includes("Contract") ||
+            text.includes("Temporary") ||
+            text.includes("Fixed term")
+        );
 
-        description: null,
+        if (employment) {
+            employmentType = employment
+                .replace("This is a ", "")
+                .replace(" job", "")
+                .trim();
+        }
 
-        matchScore: null,
+        let link = null;
 
-        recommendation: null
+        const linkLocator = card.locator(
+            '[data-automation="job-list-item-link-overlay"]'
+        );
 
-    });
+        if (await linkLocator.count()) {
+
+            const href = await linkLocator.first().getAttribute("href");
+
+            if (href) {
+                link = "https://www.seek.com.au" + href;
+            }
+
+        }
+
+        jobs.push({
+
+            source: "SEEK",
+
+            keyword,
+
+            title,
+
+            company,
+
+            location,
+
+            salary,
+
+            employmentType,
+
+            postedDate,
+
+            description,
+
+            classification,
+
+            subClassification,
+
+            link,
+
+            matchScore: null,
+
+            recommendation: null
+
+        });
 
     }
 
-    await browser.close();
-
-    return jobsData;
+    return jobs;
 
 }
 
