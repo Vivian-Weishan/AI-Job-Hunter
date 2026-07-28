@@ -20,14 +20,15 @@ async function searchSeek(page, keyword) {
     console.log(`\nSearching SEEK: ${keyword}`);
 
     await page.goto(searchUrl, {
-    waitUntil: "domcontentloaded",
-    timeout: 60000
-});
+        waitUntil: "domcontentloaded",
+        timeout: 60000
+    });
 
-    await page.waitForLoadState("networkidle");
+    // 给 JavaScript 一点时间渲染页面
+    await page.waitForTimeout(5000);
 
-    // 给页面一点额外时间渲染
-    await page.waitForTimeout(3000);
+    console.log("Page Title:", await page.title());
+    console.log("Current URL:", page.url());
 
     await page.locator('[data-testid="job-card"]')
         .first()
