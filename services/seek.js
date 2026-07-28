@@ -19,12 +19,22 @@ async function searchSeek(page, keyword) {
 
     console.log(`\nSearching SEEK: ${keyword}`);
 
-    await page.goto(searchUrl);
+    await page.goto(searchUrl, {
+    waitUntil: "domcontentloaded",
+    timeout: 60000
+});
 
-    await page
-        .locator('[data-testid="job-card"]')
+    await page.waitForLoadState("networkidle");
+
+    // 给页面一点额外时间渲染
+    await page.waitForTimeout(3000);
+
+    await page.locator('[data-testid="job-card"]')
         .first()
-        .waitFor();
+        .waitFor({
+            state: "visible",
+            timeout: 60000
+        });
 
     const cards = await page
         .locator('[data-testid="job-card"]')
