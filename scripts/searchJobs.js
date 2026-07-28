@@ -9,9 +9,11 @@ const { sendEmail } = require("../services/emailService");
 (async () => {
 
     // Launch Google Chrome
+    const isGitHub = process.env.GITHUB_ACTIONS === "true";
+
     const browser = await chromium.launch({
-        channel: "chrome",
-        headless: false
+        channel: isGitHub ? undefined : "chrome",
+        headless: isGitHub
     });
 
     const page = await browser.newPage();
